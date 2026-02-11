@@ -26,15 +26,14 @@ Get a fresh perspective from a different AI model when you're stuck, looping, or
 
 **Always use the best models.** The point is expert-level second opinions, not saving tokens.
 
-| Model | Alias | Strength |
-|-------|-------|----------|
-| `gpt-4.1` | `4.1` | **Default.** OpenAI's best coding model — strong at debugging, architecture, code generation |
-| `gemini-2.5-pro-preview-05-06` | — | Google's best reasoning model — excellent for complex analysis and alternative approaches |
+| Model | Alias | Status |
+|-------|-------|--------|
+| `gpt-4.1` | `4.1` | **Active.** OpenAI's best coding model — debugging, architecture, code generation |
+| `gemini-2.5-pro-preview-05-06` | — | **Pending** — Gemini billing not yet active. Use when available. |
 
 ### Model Selection
-- **Default to `gpt-4.1`** for all questions unless there's a reason to use Gemini
-- **Use Gemini** when you want a genuinely different perspective (different training, different strengths)
-- **Ask both in parallel** for the hardest problems — compare their answers
+- **Use `gpt-4.1`** for all questions (only active provider currently)
+- When Gemini billing is resolved, use it for a genuinely different perspective
 
 ## How to Ask
 
@@ -48,11 +47,6 @@ Get a fresh perspective from a different AI model when you're stuck, looping, or
 ### Default query (GPT-4.1)
 ```bash
 llm -m gpt-4.1 "Your question here"
-```
-
-### Gemini for a different perspective
-```bash
-llm -m gemini-2.5-pro-preview-05-06 "Your question here"
 ```
 
 ### With a system prompt for context
@@ -118,17 +112,6 @@ Current approach: [what you're doing]
 Problem: [why it's not working]
 Constraints: [what must be preserved]
 "
-```
-
-## Multi-Model Consultation
-
-When a problem is really thorny, ask multiple models and compare:
-
-```bash
-# Get two perspectives in parallel
-llm -m gpt-4.1 "Why might this PostgreSQL query deadlock? [query]" &
-llm -m gemini-2.5-pro-preview-05-06 "Why might this PostgreSQL query deadlock? [query]" &
-wait
 ```
 
 ## Interpreting Responses

@@ -40,23 +40,24 @@ Get a fresh perspective from a different AI model when you're stuck, looping, or
 
 ### The LLM Command
 
+`llm` is on PATH. If it's not found, the full path is:
 ```bash
-LLM_CMD="/c/Users/robert/AppData/Roaming/Python/Python314/Scripts/llm.exe"
+"/c/Users/robert/AppData/Roaming/Python/Python314/Scripts/llm.exe"
 ```
 
 ### Default query (GPT-4.1)
 ```bash
-"$LLM_CMD" -m gpt-4.1 "Your question here"
+llm -m gpt-4.1 "Your question here"
 ```
 
 ### Gemini for a different perspective
 ```bash
-"$LLM_CMD" -m gemini-2.5-pro-preview-05-06 "Your question here"
+llm -m gemini-2.5-pro-preview-05-06 "Your question here"
 ```
 
 ### With a system prompt for context
 ```bash
-"$LLM_CMD" -m gpt-4.1 -s "You are a senior backend engineer reviewing Node.js/TypeScript code" "Your question here"
+llm -m gpt-4.1 -s "You are a senior backend engineer reviewing Node.js/TypeScript code" "Your question here"
 ```
 
 ## Rules for Asking Good Questions
@@ -78,7 +79,7 @@ LLM_CMD="/c/Users/robert/AppData/Roaming/Python/Python314/Scripts/llm.exe"
 
 ### Debugging a persistent error
 ```bash
-"$LLM_CMD" -m gpt-4.1 -s "You are a debugging expert. Be concise and specific." "
+llm -m gpt-4.1 -s "You are a debugging expert. Be concise and specific." "
 I'm getting this error repeatedly and can't figure out why:
 
 ERROR: [paste exact error]
@@ -99,7 +100,7 @@ What am I missing?
 
 ### Architecture/design decision
 ```bash
-"$LLM_CMD" -m gpt-4.1 -s "You are a software architect. Give pros/cons and a clear recommendation." "
+llm -m gpt-4.1 -s "You are a software architect. Give pros/cons and a clear recommendation." "
 I need to decide between these approaches for [problem]:
 
 Option A: [description]
@@ -112,7 +113,7 @@ Which approach and why?
 
 ### Alternative approach brainstorm
 ```bash
-"$LLM_CMD" -m gpt-4.1 -s "Suggest 3 completely different approaches to this problem. Be creative." "
+llm -m gpt-4.1 -s "Suggest 3 completely different approaches to this problem. Be creative." "
 Current approach: [what you're doing]
 Problem: [why it's not working]
 Constraints: [what must be preserved]
@@ -125,8 +126,8 @@ When a problem is really thorny, ask multiple models and compare:
 
 ```bash
 # Get two perspectives in parallel
-"$LLM_CMD" -m gpt-4.1 "Why might this PostgreSQL query deadlock? [query]" &
-"$LLM_CMD" -m gemini-2.5-pro-preview-05-06 "Why might this PostgreSQL query deadlock? [query]" &
+llm -m gpt-4.1 "Why might this PostgreSQL query deadlock? [query]" &
+llm -m gemini-2.5-pro-preview-05-06 "Why might this PostgreSQL query deadlock? [query]" &
 wait
 ```
 
@@ -145,17 +146,17 @@ After receiving a co-worker's response:
 
 ```bash
 # List all installed models
-"$LLM_CMD" models list
+llm models list
 
 # Check which keys are configured
-"$LLM_CMD" keys list
+llm keys list
 ```
 
 ## Troubleshooting
 
 | Issue | Fix |
 |-------|-----|
-| "API key not found" | Run `"$LLM_CMD" keys path` to find keys.json, verify keys exist |
+| "API key not found" | Run `llm keys path` to find keys.json, verify keys exist |
 | Gemini quota error | Check billing at https://ai.dev/rate-limit |
 | Timeout on long responses | Add `--no-stream` flag |
-| Want to review past queries | `"$LLM_CMD" logs list` shows conversation history |
+| Want to review past queries | `llm logs list` shows conversation history |

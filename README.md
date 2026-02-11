@@ -1,10 +1,10 @@
 # Ask a Co-Worker
 
-A Claude Code skill that lets Claude query other LLMs (ChatGPT, Gemini) for a fresh perspective when stuck or looping.
+A Claude Code skill that lets Claude query other LLMs (GPT-4.1, Gemini 2.5 Pro) for a fresh perspective when stuck or looping.
 
 ## Why?
 
-When you're deep in a problem, sometimes all you need is a different perspective. This skill gives Claude Code the ability to "ask a co-worker" — querying GPT-4o, Gemini, or other models for a second opinion on debugging, architecture decisions, or approach validation.
+When you're deep in a problem, sometimes all you need is a different perspective. This skill gives Claude Code the ability to "ask a co-worker" — querying GPT-4.1, Gemini 2.5 Pro, or other top-tier models for a second opinion on debugging, architecture decisions, or approach validation. Always uses the best available coding models.
 
 It can be invoked:
 - **Automatically** — Claude detects it's looping and proactively asks for help
@@ -55,8 +55,8 @@ cp -r /path/to/ask-coworker .claude/skills/ask-coworker
 ### 4. Verify
 
 ```bash
-llm -m gpt-4o-mini "Say hello"
-llm -m gemini-2.0-flash "Say hello"
+llm -m gpt-4.1 "Say hello"
+llm -m gemini-2.5-pro-preview-05-06 "Say hello"
 ```
 
 ## Usage
@@ -68,19 +68,16 @@ Claude will proactively ask a co-worker when it detects it's stuck (3+ failed at
 Tell Claude: `/ask-coworker` or "ask your co-worker about this"
 
 ### Examples
-- "Ask GPT-4o why this query might deadlock"
+- "Ask GPT-4.1 why this query might deadlock"
 - "Get Gemini's take on this architecture"
 - `/ask-coworker what's a better approach for caching here?`
 
 ## Supported Models
 
-| Provider | Model | Use Case |
-|----------|-------|----------|
-| OpenAI | gpt-4o | General coding, debugging |
-| OpenAI | gpt-4.1 | Complex reasoning |
-| OpenAI | gpt-4o-mini | Quick questions |
-| Google | gemini-2.0-flash | Fast responses |
-| Google | gemini-2.5-pro | Deep analysis |
+| Provider | Model | Role |
+|----------|-------|------|
+| OpenAI | gpt-4.1 | **Default.** Best coding model from OpenAI |
+| Google | gemini-2.5-pro | Best reasoning model from Google — different perspective |
 
 Additional models can be added via [llm plugins](https://llm.datasette.io/en/stable/plugins/directory.html).
 

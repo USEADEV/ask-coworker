@@ -42,12 +42,10 @@ General-purpose models available via `llm`. Use for architecture, design, and no
 | `o3` | — | Complex reasoning, multi-step debugging |
 | `o4-mini` | — | Fast reasoning, good cost/quality balance |
 | `gpt-4.1` | `4.1` | General coding and architecture |
-| `gemini-2.5-pro` | — | **Pending** — Gemini billing not yet active |
 
 ### Model Selection
 - **Code questions → `codex-mini-latest`** (default) or `gpt-5.2-codex` (complex)
 - **Architecture/design → `o3`** for deep reasoning or `gpt-4.1` for quick takes
-- **When Gemini is active**, use it for a genuinely different perspective
 
 ## How to Ask
 
@@ -151,6 +149,5 @@ llm keys list
 | Issue | Fix |
 |-------|-----|
 | "API key not found" | Run `llm keys path` to find keys.json, verify keys exist |
-| Gemini quota error | Check billing at https://ai.dev/rate-limit |
-| Timeout on long responses | Add `--no-stream` flag |
-| Want to review past queries | `llm logs list` shows conversation history |
+| Timeout on long responses | Add `--no-stream` flag for llm, or increase timeout in ask-codex.py |
+| Want to review past queries | `llm logs list` shows conversation history (llm only, not codex) |

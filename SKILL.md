@@ -24,34 +24,47 @@ Get a fresh perspective from a different AI model when you're stuck, looping, or
 
 ## Available Co-Workers
 
-**Always use the best models.** The point is expert-level second opinions, not saving tokens.
+**Always use the best coding models.** The point is expert-level second opinions, not saving tokens.
 
-| Model | Alias | Status |
-|-------|-------|--------|
-| `gpt-4.1` | `4.1` | **Active.** OpenAI's best coding model — debugging, architecture, code generation |
-| `gemini-2.5-pro-preview-05-06` | — | **Pending** — Gemini billing not yet active. Use when available. |
+### Codex Models (Responses API) — Best for Code
+These are OpenAI's dedicated coding models. Use `ask-codex.py` (they require the Responses API, not Chat Completions).
+
+| Model | Best For |
+|-------|----------|
+| `codex-mini-latest` | **Default for code.** Fast, strong at debugging and code generation. Based on o4-mini. |
+| `gpt-5.2-codex` | Heaviest coding model. Use for complex architectural questions. |
+
+### Chat Models (llm CLI)
+General-purpose models available via `llm`. Use for architecture, design, and non-code questions.
+
+| Model | Alias | Best For |
+|-------|-------|----------|
+| `o3` | — | Complex reasoning, multi-step debugging |
+| `o4-mini` | — | Fast reasoning, good cost/quality balance |
+| `gpt-4.1` | `4.1` | General coding and architecture |
+| `gemini-2.5-pro` | — | **Pending** — Gemini billing not yet active |
 
 ### Model Selection
-- **Use `gpt-4.1`** for all questions (only active provider currently)
-- When Gemini billing is resolved, use it for a genuinely different perspective
+- **Code questions → `codex-mini-latest`** (default) or `gpt-5.2-codex` (complex)
+- **Architecture/design → `o3`** for deep reasoning or `gpt-4.1` for quick takes
+- **When Gemini is active**, use it for a genuinely different perspective
 
 ## How to Ask
 
-### The LLM Command
+### Two tools available
 
-`llm` is on PATH. If it's not found, the full path is:
+**`ask-codex.py`** — for Codex models (Responses API):
 ```bash
-"/c/Users/robert/AppData/Roaming/Python/Python314/Scripts/llm.exe"
+python C:/Users/robert/project/ask-coworker/ask-codex.py "Your question here"
+python C:/Users/robert/project/ask-coworker/ask-codex.py -m gpt-5.2-codex "Your question here"
+python C:/Users/robert/project/ask-coworker/ask-codex.py -s "You are a TypeScript expert" "Your question here"
 ```
 
-### Default query (GPT-4.1)
+**`llm`** — for chat/reasoning models (on PATH):
 ```bash
+llm -m o3 "Your question here"
 llm -m gpt-4.1 "Your question here"
-```
-
-### With a system prompt for context
-```bash
-llm -m gpt-4.1 -s "You are a senior backend engineer reviewing Node.js/TypeScript code" "Your question here"
+llm -m gpt-4.1 -s "You are a senior backend engineer" "Your question here"
 ```
 
 ## Rules for Asking Good Questions
@@ -71,17 +84,15 @@ llm -m gpt-4.1 -s "You are a senior backend engineer reviewing Node.js/TypeScrip
 
 ## Question Templates
 
-### Debugging a persistent error
+### Debugging a persistent error (use Codex)
 ```bash
-llm -m gpt-4.1 -s "You are a debugging expert. Be concise and specific." "
+python C:/Users/robert/project/ask-coworker/ask-codex.py -s "You are a debugging expert. Be concise and specific." "
 I'm getting this error repeatedly and can't figure out why:
 
 ERROR: [paste exact error]
 
 Relevant code:
-\`\`\`typescript
 [10-30 lines of relevant code]
-\`\`\`
 
 What I've tried:
 - [approach 1 and why it failed]
@@ -92,22 +103,22 @@ What am I missing?
 "
 ```
 
-### Architecture/design decision
+### Architecture/design decision (use o3)
 ```bash
-llm -m gpt-4.1 -s "You are a software architect. Give pros/cons and a clear recommendation." "
+llm -m o3 "
 I need to decide between these approaches for [problem]:
 
 Option A: [description]
 Option B: [description]
 
 Context: [constraints, scale, team size, timeline]
-Which approach and why?
+Give pros/cons and a clear recommendation.
 "
 ```
 
 ### Alternative approach brainstorm
 ```bash
-llm -m gpt-4.1 -s "Suggest 3 completely different approaches to this problem. Be creative." "
+python C:/Users/robert/project/ask-coworker/ask-codex.py -m gpt-5.2-codex -s "Suggest 3 completely different approaches. Be creative." "
 Current approach: [what you're doing]
 Problem: [why it's not working]
 Constraints: [what must be preserved]
@@ -122,8 +133,8 @@ After receiving a co-worker's response:
 2. **Look for the insight, not the exact code** — the value is the different perspective
 3. **If the suggestion doesn't work**, that's fine — it may still have shifted your thinking
 4. **Report back to the user** — summarize what the co-worker suggested and your assessment:
-   - "I asked GPT-4.1 about the deadlock. It suggested [X]. I think that's worth trying because [Y]."
-   - "Gemini suggested [approach], but I don't think it applies here because [reason]. However, it did make me realize [insight]."
+   - "I asked Codex about the deadlock. It suggested [X]. I think that's worth trying because [Y]."
+   - "o3 suggested [approach], but I don't think it applies here because [reason]. However, it did make me realize [insight]."
 
 ## Checking Available Models
 

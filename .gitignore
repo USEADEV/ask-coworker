@@ -1,0 +1,16 @@
+# API keys — never commit these
+keys.json
+*.key
+*.secret
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
